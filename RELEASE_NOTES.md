@@ -1,3 +1,22 @@
+# Antigravity for Android v2.36.0.4 (Antigravity Core 2.36.0)
+
+## Release Packages
+
+| Package | Application ID | Runtime Port | Description |
+| :--- | :--- | :--- | :--- |
+| **`antigravity.apk`** | `com.agy` | 45157 | Standard production release with original Google account checks. |
+| **`antigravity-region-bypass.apk`** | `com.agy` | 45157 | Region-bypass edition with account eligibility check bypass. |
+| **`SHA256SUMS.txt`** | — | — | Cryptographic SHA-256 checksums for verification. |
+
+## Changes & Fixes (v2.36.0.4)
+
+### 1. GitHub Plugin `GH_TOKEN` / `GITHUB_TOKEN` & Git HTTPS Credential Bridge (Android Unsandboxed Shells)
+* **Automatic Plugin Auth Injection (`agy-plugin-env` & `05-plugin-env.sh`):** Bridges signed-in GitHub plugin accounts into unsandboxed Android shells (`bash` / `sh` / `run_command`), automatically exporting `GH_TOKEN` and `GITHUB_TOKEN` with multi-account `AGY_ACCOUNT=<account>` selection support.
+* **Git HTTPS Credential Helper (`agy-git-credential`):** Adds a credential helper wired into the Android shell environment so `git push` / `git fetch` / `gh` CLI commands work seamlessly against GitHub over HTTPS without storing plaintext tokens in `.git/config`.
+* **Runtime & `pkg` Integration:** Installs and refreshes the credential bridge via `ShellBridgeInstaller.java`, `env/pkg/pkg`, and `env/pkg/lib/pkg_core.py`, covered by `env/tests/selftest` and documented in `env/README.md` and `plugins/github/skills/github/SKILL.md`.
+
+---
+
 # Antigravity for Android v2.36.0.3 (Antigravity Core 2.36.0)
 
 ## Release Packages

@@ -13,9 +13,9 @@ on:
   workflow_dispatch:
     inputs:
       tag_name:
-        description: 'Release Tag (e.g. v2.36.0.3)'
+        description: 'Release Tag (e.g. v2.36.0.4)'
         required: false
-        default: 'v2.36.0.3'
+        default: 'v2.36.0.4'
       draft:
         description: 'Create Draft Release'
         type: boolean
@@ -151,15 +151,15 @@ jobs:
 
             ---
 
-            ### What's New in v2.36.0.3 (Antigravity 2.36.0)
+            ### What's New in v2.36.0.4 (Antigravity 2.36.0)
 
-            * **4-Part `CORE.APP_REV` Versioning (`2.36.0.3` / `versionCode=2360003`):** Adopts upstream's `<CORE_VERSION>.<APP_REV>` convention so the Antigravity core version (`2.36.0`) is visible in Android App Info, APK installer, and GitHub tags, while upgrading cleanly in-place over both `v2.36.2` and upstream `v2.36.0.2`.
-            * **Shizuku Manager Visibility (`API_V23` + `V3_SUPPORT`):** Includes both `moe.shizuku.manager.permission.API_V23` and `moe.shizuku.client.V3_SUPPORT` manifest metadata for Shizuku Manager **Authorized applications** listing.
-            * **Auto-Refresh `AGENTS.md` on Upgrade & Release Notes Fix:** `OnboardingSeeder` refreshes `~/.gemini/config/AGENTS.md` whenever `APP_VERSION_CODE` increments, and `UpdateChecker` displays `### What's New` directly in the in-app update dialog.
-            * **Dynamic Masked Patches:** Integrates upstream dynamic masked matching for `crash_suppressor`, `pidfd`, and `web/patch_main.py`.
+            * **GitHub Plugin `GH_TOKEN` / `GITHUB_TOKEN` Injection on Unsandboxed Android Shells (`agy-plugin-env` & `05-plugin-env.sh`):** Bridges signed-in GitHub plugin accounts into Android shells with multi-account `AGY_ACCOUNT=<account>` selection support.
+            * **Git HTTPS Credential Helper (`agy-git-credential`):** Wires automatic GitHub HTTPS authentication for `git` and `gh` CLI commands without storing plaintext tokens in `.git/config`.
+            * **Runtime & `pkg` Integration:** Automatically installs and refreshes the credential bridge via `ShellBridgeInstaller.java`, `env/pkg/pkg`, and `env/pkg/lib/pkg_core.py`, verified by `env/tests/selftest`.
 
-            ### Fork Highlights (Preserved)
+            ### Previous Highlights (`v2.36.0.3` & Fork Features)
 
+            * **4-Part `CORE.APP_REV` Versioning (`2.36.0.4` / `versionCode=2360004`), Shizuku Manager Visibility (`API_V23` + `V3_SUPPORT`), Auto-Refresh `AGENTS.md` on Upgrade & Dynamic Masked Patches:** Clean in-place upgrades with core version visibility, Shizuku Manager authorized apps listing, and upstream dynamic masked matching.
             * **Google OAuth Account Chooser & Redirect Fix:** Enforces `prompt=select_account` (stripping `login_hint`/`authuser`) via `GoogleOAuthUrlRewriter` for Gmail/Google Workspace plugin logins, plus local `REDIRECT` mode on localhost.
             * **Optional Project Folder Deletion:** Unchecked-by-default **"Also delete project folder from storage"** checkbox in the Delete Project dialog backed by path-safe `ProjectFolderDeleter.java`.
             * **Swarm Reliability & UX:** Dynamic `node` bridge, `nodejs-lts` auto-seeding, `pkg` fallback wrapper overwrite, post-startup `builtin/plugins` sync, Swarm Graph/Hive GPU ghosting & Live-mode anti-blinking fixes, and Swarm UI quick-open chip in the chat composer toolbar.
@@ -174,4 +174,4 @@ jobs:
             ---
 
             > [!NOTE]
-            > **Seamless Upgrades:** Built with the consistent embedded signing keystore (`APP_VERSION_CODE=2360003`). You can install this update directly over previous v2.x/v3.x releases without uninstalling or losing local projects.
+            > **Seamless Upgrades:** Built with the consistent embedded signing keystore (`APP_VERSION_CODE=2360004`). You can install this update directly over previous v2.x/v3.x releases without uninstalling or losing local projects.
